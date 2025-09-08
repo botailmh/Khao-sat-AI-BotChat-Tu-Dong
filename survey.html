@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Khảo sát trải nghiệm - Demo AI</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; padding:18px; background:#fafafa; color:#111}
+    .card{max-width:720px;margin:12px auto;padding:18px;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    h1{font-size:20px;margin:0 0 8px}
+    p.lead{margin:0 0 14px;color:#555}
+    label{display:block;margin:10px 0 6px;font-weight:600}
+    .opts label{font-weight:400;margin:6px 0;display:block}
+    textarea{width:100%;min-height:70px;padding:8px;border:1px solid #ddd;border-radius:6px}
+    input[type="text"],input[type="email"]{width:100%;padding:8px;border:1px solid #ddd;border-radius:6px}
+    button{background:#0b84ff;color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+    .small{font-size:13px;color:#666;margin-top:8px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Khảo sát trải nghiệm - Demo AI</h1>
+    <p class="lead">Cảm ơn bạn đã dành thời gian. Khảo sát này tốn ~1 phút. Mời chọn theo cảm nhận.</p>
+
+    <form id="surveyForm" onsubmit="return submitDemo(event)">
+      <label>1. Tin nhắn trước đó bạn thấy:</label>
+      <div class="opts">
+        <label><input type="radio" name="q1" value="Rất tự nhiên" required> Rất tự nhiên</label>
+        <label><input type="radio" name="q1" value="Tương đối tự nhiên"> Tương đối tự nhiên</label>
+        <label><input type="radio" name="q1" value="Bình thường"> Bình thường</label>
+        <label><input type="radio" name="q1" value="Hơi gượng"> Hơi gượng</label>
+        <label><input type="radio" name="q1" value="Rất gượng"> Rất gượng</label>
+      </div>
+
+      <label>2. Mức độ dễ hiểu:</label>
+      <div class="opts">
+        <label><input type="radio" name="q2" value="Rất rõ ràng" required> Rất rõ ràng</label>
+        <label><input type="radio" name="q2" value="Khá rõ ràng"> Khá rõ ràng</label>
+        <label><input type="radio" name="q2" value="Bình thường"> Bình thường</label>
+        <label><input type="radio" name="q2" value="Khó hiểu"> Khó hiểu</label>
+        <label><input type="radio" name="q2" value="Rất khó hiểu"> Rất khó hiểu</label>
+      </div>
+
+      <label>3. Giống người hay máy hơn?</label>
+      <div class="opts">
+        <label><input type="radio" name="q3" value="Rất giống người thật" required> Rất giống người thật</label>
+        <label><input type="radio" name="q3" value="Khá giống người thật"> Khá giống người thật</label>
+        <label><input type="radio" name="q3" value="Cân bằng"> Cân bằng</label>
+        <label><input type="radio" name="q3" value="Khá giống máy"> Khá giống máy</label>
+        <label><input type="radio" name="q3" value="Rất giống máy"> Rất giống máy</label>
+      </div>
+
+      <label>4. Có cảm thấy bị làm phiền không?</label>
+      <div class="opts">
+        <label><input type="radio" name="q4" value="Không, thoải mái" required> Không, thoải mái</label>
+        <label><input type="radio" name="q4" value="Ít hơi phiền"> Ít hơi phiền</label>
+        <label><input type="radio" name="q4" value="Trung tính"> Trung tính</label>
+        <label><input type="radio" name="q4" value="Khá phiền"> Khá phiền</label>
+        <label><input type="radio" name="q4" value="Rất phiền"> Rất phiền</label>
+      </div>
+
+      <label>5. Bạn có muốn trò chuyện tiếp nếu là người thật?</label>
+      <div class="opts">
+        <label><input type="radio" name="q5" value="Chắc chắn có" required> Chắc chắn có</label>
+        <label><input type="radio" name="q5" value="Có thể có"> Có thể có</label>
+        <label><input type="radio" name="q5" value="Chưa quyết"> Chưa quyết</label>
+        <label><input type="radio" name="q5" value="Khó khả thi"> Khó khả thi</label>
+        <label><input type="radio" name="q5" value="Không bao giờ"> Không bao giờ</label>
+      </div>
+
+      <label>6. Chọn tối đa 2 điều cần cải thiện:</label>
+      <div class="opts">
+        <label><input type="checkbox" name="q6" value="Ngôn từ tự nhiên hơn"> Ngôn từ tự nhiên hơn</label>
+        <label><input type="checkbox" name="q6" value="Vui vẻ hơn"> Vui vẻ hơn</label>
+        <label><input type="checkbox" name="q6" value="Ngắn gọn hơn"> Ngắn gọn hơn</label>
+        <label><input type="checkbox" name="q6" value="Ít hỏi dồn"> Ít hỏi dồn</label>
+        <label><input type="checkbox" name="q6" value="Thực tế hơn"> Thực tế hơn</label>
+        <label><input type="checkbox" name="q6" value="Khác"> Khác</label>
+      </div>
+
+      <label>7. Ghi chú / góp ý (tùy chọn):</label>
+      <textarea name="notes" placeholder="Ghi vài dòng..."></textarea>
+
+      <label>8. Muốn được liên hệ để trao đổi thêm?</label>
+      <div class="opts">
+        <label><input type="radio" name="q8" value="Có"> Có (nếu có, ghi email/sđt ở dưới)</label>
+        <label><input type="radio" name="q8" value="Không" checked> Không</label>
+      </div>
+
+      <label>Thông tin liên hệ (nếu muốn):</label>
+      <input type="text" name="contact" placeholder="Email hoặc số điện thoại (tùy chọn)">
+
+      <div style="margin-top:14px">
+        <button type="submit">Gửi khảo sát</button>
+        <div class="small">Gửi xong bạn sẽ thấy thông báo cảm ơn.</div>
+      </div>
+    </form>
+    <div id="thanks" style="display:none;margin-top:12px;padding:12px;background:#f0fff4;border:1px solid #c8f0d6;border-radius:6px">
+      Cảm ơn bạn đã tham gia! Phản hồi đã được ghi nhận.
+    </div>
+  </div>
+
+  <script>
+    function submitDemo(e){
+      e.preventDefault();
+      document.getElementById('surveyForm').style.display='none';
+      document.getElementById('thanks').style.display='block';
+      // nếu cần, có thể thu data ở đây và gửi đi bằng fetch (cần server)
+      return false;
+    }
+  </script>
+</body>
+</html>
